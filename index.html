@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLife Gym — Membership &amp; Enrolment Portal</title>
+  <meta name="description" content="FitLife Gym membership portal featuring plans, student and corporate discounts, GST billing, trainer group assignment, and live enrolment analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Ambient Glows -->
+  <div class="bg-orb bg-orb-green" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="FitLife Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="10" width="4" height="8" rx="1.5" fill="currentColor" />
+            <rect x="6.5" y="7" width="3.5" height="14" rx="1.5" fill="currentColor" />
+            <rect x="10" y="12.2" width="8" height="3.6" rx="1" fill="currentColor" />
+            <rect x="18" y="7" width="3.5" height="14" rx="1.5" fill="currentColor" />
+            <rect x="22" y="10" width="4" height="8" rx="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Fit<span class="accent-green">Life</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#plans" class="nav-link">Plans</a>
+        <a href="#enrol" class="nav-link">New Enrolment</a>
+        <a href="#bill" class="nav-link">View Bill</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#enrol" class="btn btn-primary btn-sm header-cta">Join Now</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            SMART GYM MEMBERSHIP &amp; BILLING SYSTEM
+          </div>
+          <h1 class="hero-title">
+            Train Harder.<br />
+            Manage <span class="gradient-text">FitLife</span><br />
+            Without Friction.
+          </h1>
+          <p class="hero-subtitle">
+            Browse live membership plans with real-time slot alerts, register Student or Corporate members with automatic discounts, undo plan selections, generate 18% GST invoices, and track revenue on one sleek dashboard.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#enrol" class="btn btn-primary btn-lg">
+              Start New Enrolment
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#plans" class="btn btn-outline btn-lg">Explore Plans</a>
+          </div>
+
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <span class="badge-value accent-green">15% OFF</span>
+              <span class="badge-label">Student Discount</span>
+            </div>
+            <div class="hero-divider" aria-hidden="true"></div>
+            <div class="hero-badge">
+              <span class="badge-value accent-blue">10% OFF</span>
+              <span class="badge-label">Corporate Discount</span>
+            </div>
+            <div class="hero-divider" aria-hidden="true"></div>
+            <div class="hero-badge">
+              <span class="badge-value">18% GST</span>
+              <span class="badge-label">Transparent Billing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-card hero-showcase">
+            <div class="showcase-top">
+              <span class="mono-tag">LIVE STATUS</span>
+              <span class="status-pill status-ok">SYSTEM ONLINE</span>
+            </div>
+            <div class="showcase-metrics">
+              <div class="mini-metric">
+                <span class="mini-label">Active Plans</span>
+                <strong class="mini-value" id="heroPlanCount">6</strong>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">Available Slots</span>
+                <strong class="mini-value accent-blue" id="heroSlotCount">115</strong>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">Enrolments</span>
+                <strong class="mini-value accent-green" id="heroEnrolmentCount">0</strong>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">Revenue</span>
+                <strong class="mini-value" id="heroRevenue">₹0.00</strong>
+              </div>
+            </div>
+            <div class="showcase-rules">
+              <div class="rule-row">
+                <span class="rule-dot green"></span>
+                <span>Odd token numbers → <strong>Trainer Group A</strong></span>
+              </div>
+              <div class="rule-row">
+                <span class="rule-dot blue"></span>
+                <span>Even token numbers → <strong>Trainer Group B</strong></span>
+              </div>
+              <div class="rule-row">
+                <span class="rule-dot amber"></span>
+                <span>Slots below 10 flagged automatically as <strong>LOW</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Plans Section -->
+    <section id="plans" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MEMBERSHIP PLANS</span>
+            <h2 class="section-title">Choose Your <span class="accent-green">Training Plan</span></h2>
+            <p class="section-desc">Live seat counts update automatically after every confirmed enrolment. Rejected enrolments never alter available slots.</p>
+          </div>
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filter plans by category">
+            <button type="button" class="pill active" data-category="All">All</button>
+            <button type="button" class="pill" data-category="Gym">Gym</button>
+            <button type="button" class="pill" data-category="Yoga">Yoga</button>
+            <button type="button" class="pill" data-category="Dance">Dance</button>
+            <button type="button" class="pill" data-category="Premium">Premium</button>
+            <button type="button" class="pill" data-category="Pool">Pool</button>
+          </div>
+        </div>
+
+        <div class="plans-grid" id="plansGrid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <!-- Tabular Summary mirroring the Java console table -->
+        <div class="glass-card table-card">
+          <div class="table-card-header">
+            <h3>Live Plan Availability Table</h3>
+            <span class="mono-tag">LOW &lt; 10 SLOTS</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Plan ID</th>
+                  <th>Plan Name</th>
+                  <th>Category</th>
+                  <th>Fee</th>
+                  <th>Available Slots</th>
+                  <th>Status</th>
+                  <th class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="plansTableBody">
+                <!-- Rendered dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration / New Enrolment Section -->
+    <section id="enrol" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">REGISTRATION &amp; ENROLMENT</span>
+            <h2 class="section-title">Create a <span class="accent-blue">New Enrolment</span></h2>
+            <p class="section-desc">Add multiple plans, undo the last item using the built-in stack, preview live discount &amp; GST totals, and confirm atomically.</p>
+          </div>
+        </div>
+
+        <div class="enrol-grid">
+          <!-- Form Column -->
+          <div class="glass-card enrol-card">
+            <form id="enrolmentForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="memberName">Member Name</label>
+                  <input type="text" id="memberName" name="memberName" placeholder="e.g., Aarav Sharma" autocomplete="name" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Member Type</label>
+                  <div class="type-selector" role="radiogroup" aria-label="Member Type">
+                    <label class="type-option">
+                      <input type="radio" name="memberType" value="Student" checked />
+                      <span class="type-box">
+                        <strong>Student</strong>
+                        <small class="accent-green">15% Discount</small>
+                      </span>
+                    </label>
+                    <label class="type-option">
+                      <input type="radio" name="memberType" value="Corporate" />
+                      <span class="type-box">
+                        <strong>Corporate</strong>
+                        <small class="accent-blue">10% Discount</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="plan-adder">
+                <div class="adder-header">
+                  <h3>Add Plans to Enrolment</h3>
+                  <span class="mono-tag">ITEM STACK UNDO</span>
+                </div>
+
+                <div class="adder-grid">
+                  <div class="form-group">
+                    <label for="planSelect">Quick Select Plan</label>
+                    <select id="planSelect" aria-label="Select a plan">
+                      <!-- Populated dynamically by script.js -->
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="planIdInput">Plan ID</label>
+                    <input type="number" id="planIdInput" placeholder="e.g., 101" value="101" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="planQtyInput">Quantity</label>
+                    <input type="number" id="planQtyInput" placeholder="1" value="1" />
+                  </div>
+
+                  <div class="form-group adder-btn-group">
+                    <button type="button" class="btn btn-secondary" id="addPlanBtn">+ Add Plan</button>
+                  </div>
+                </div>
+                <p class="field-hint">Tip: You can type any Plan ID directly (e.g., try <code>999</code> to test invalid plan handling or <code>21</code> slots for Quarterly Gym to test slot rejection).</p>
+              </div>
+
+              <div id="enrolAlert" class="alert-box hidden" role="alert" aria-live="polite"></div>
+
+              <!-- Selected Items Stack -->
+              <div class="stack-panel">
+                <div class="stack-header">
+                  <div>
+                    <h3>Selected Plans Stack</h3>
+                    <small id="stackCountText">0 items added</small>
+                  </div>
+                  <div class="stack-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="undoBtn" disabled>
+                      ↶ Undo Last (-1)
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm danger-text" id="clearCartBtn" disabled>
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <div id="selectedItemsList" class="selected-list">
+                  <div class="empty-state">
+                    No plans added yet. Select a plan above or click <strong>Add to Enrolment</strong> on any plan card.
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="completeEnrolmentBtn">
+                  Complete Enrolment &amp; Generate Bill
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Bill Preview Column -->
+          <aside class="glass-card preview-card" aria-label="Live Bill Summary">
+            <div class="preview-header">
+              <div>
+                <span class="mono-tag">LIVE ESTIMATE</span>
+                <h3>Bill Summary</h3>
+              </div>
+              <span class="discount-badge" id="previewDiscountBadge">STUDENT • 15%</span>
+            </div>
+
+            <div class="preview-lines" id="previewLines">
+              <p class="muted-text">Add plans to see itemized subtotal, discount, GST, and final total calculated live.</p>
+            </div>
+
+            <div class="totals-list">
+              <div class="total-row">
+                <span>Subtotal (recursive sum)</span>
+                <strong id="previewSubtotal">₹0.00</strong>
+              </div>
+              <div class="total-row">
+                <span id="previewDiscountLabel">Discount (15%)</span>
+                <strong class="accent-green" id="previewDiscount">- ₹0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>Discounted Amount</span>
+                <strong id="previewDiscounted">₹0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>GST (18%)</span>
+                <strong class="accent-blue" id="previewGst">+ ₹0.00</strong>
+              </div>
+              <div class="total-row grand-total">
+                <span>Final Total</span>
+                <strong id="previewTotal">₹0.00</strong>
+              </div>
+            </div>
+
+            <div class="next-token-box">
+              <div>
+                <span class="next-label">Next Enrolment ID</span>
+                <strong class="mono-value" id="nextEnrolmentId">GYM1</strong>
+              </div>
+              <div>
+                <span class="next-label">Assigned Trainer Group</span>
+                <strong class="mono-value accent-green" id="nextTrainerGroup">Group A</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Bill Section -->
+    <section id="bill" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">MEMBERSHIP INVOICE</span>
+            <h2 class="section-title">View &amp; Print <span class="accent-green">Bill</span></h2>
+            <p class="section-desc">Search any completed enrolment by ID (case-insensitive) to retrieve the complete read-only invoice.</p>
+          </div>
+        </div>
+
+        <div class="bill-lookup glass-card">
+          <form id="billSearchForm" class="search-bar" novalidate>
+            <input type="text" id="billSearchInput" placeholder="Enter Enrolment ID (e.g., GYM1)" aria-label="Enrolment ID" />
+            <button type="submit" class="btn btn-primary">Search Bill</button>
+          </form>
+          <div class="recent-chips" id="recentBillChips">
+            <span class="muted-text">No enrolments recorded yet.</span>
+          </div>
+          <div id="billSearchAlert" class="alert-box hidden" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div id="billDisplay" class="invoice-wrapper hidden">
+          <article class="invoice-card glass-card" id="printableInvoice">
+            <div class="invoice-top">
+              <div>
+                <div class="brand invoice-brand">
+                  <span class="brand-text">Fit<span class="accent-green">Life</span></span>
+                </div>
+                <p class="muted-text">Official Gym Membership Invoice</p>
+              </div>
+              <div class="invoice-meta">
+                <div><span>Enrolment ID</span><strong class="mono-value accent-green" id="invId">GYM1</strong></div>
+                <div><span>Token Number</span><strong class="mono-value" id="invToken">1</strong></div>
+                <div><span>Trainer Group</span><strong class="mono-value accent-blue" id="invGroup">Group A</strong></div>
+              </div>
+            </div>
+
+            <div class="invoice-member-bar">
+              <div>
+                <span class="meta-label">Member Name</span>
+                <strong id="invMemberName">—</strong>
+              </div>
+              <div>
+                <span class="meta-label">Membership Type</span>
+                <strong id="invMemberType">—</strong>
+              </div>
+              <div>
+                <span class="meta-label">Issued</span>
+                <strong id="invDate">—</strong>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Plan Name</th>
+                    <th>Category</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-right">Unit Fee</th>
+                    <th class="text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="invItemsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="invoice-totals">
+              <div class="total-row">
+                <span>Subtotal</span>
+                <strong id="invSubtotal">₹0.00</strong>
+              </div>
+              <div class="total-row">
+                <span id="invDiscountLabel">Discount (15%)</span>
+                <strong class="accent-green" id="invDiscount">- ₹0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>Discounted Amount</span>
+                <strong id="invDiscounted">₹0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>GST (18%)</span>
+                <strong class="accent-blue" id="invGst">+ ₹0.00</strong>
+              </div>
+              <div class="total-row grand-total">
+                <span>Final Total</span>
+                <strong id="invTotal">₹0.00</strong>
+              </div>
+            </div>
+
+            <div class="invoice-actions no-print">
+              <button type="button" class="btn btn-secondary" id="printBillBtn">Print / Save PDF</button>
+              <a href="#enrol" class="btn btn-outline">New Enrolment</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard / Enrolment Report Section -->
+    <section id="dashboard" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">ANALYTICS DASHBOARD</span>
+            <h2 class="section-title">Enrolment <span class="accent-blue">Report</span></h2>
+            <p class="section-desc">Real-time summary counting only successful enrolments, total revenue with GST, and plan popularity.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetDataBtn">Reset Demo Data</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Total Successful Enrolments</span>
+            <strong class="kpi-value accent-green" id="dashTotalEnrolments">0</strong>
+            <span class="kpi-sub">Rejected &amp; cancelled excluded</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Total Revenue Collected</span>
+            <strong class="kpi-value accent-blue" id="dashTotalRevenue">₹0.00</strong>
+            <span class="kpi-sub">After discounts + 18% GST</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Most Popular Plan</span>
+            <strong class="kpi-value kpi-value-sm" id="dashPopularPlan">None</strong>
+            <span class="kpi-sub" id="dashPopularMeta">No enrolments recorded yet</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Remaining Slots</span>
+            <strong class="kpi-value" id="dashRemainingSlots">115</strong>
+            <span class="kpi-sub" id="dashLowSlotCount">1 plan flagged LOW</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="glass-card chart-card">
+            <div class="table-card-header">
+              <h3>Plan Popularity (Total Enrolled Qty)</h3>
+              <span class="mono-tag">LIVE ARRAY</span>
+            </div>
+            <div id="popularityChart" class="bar-chart"></div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <div class="table-card-header">
+              <h3>Trainer Group Split</h3>
+              <span class="mono-tag">TOKEN &amp; 1</span>
+            </div>
+            <div class="group-split">
+              <div class="group-stat">
+                <div class="group-stat-head">
+                  <span>Trainer Group A (Odd Tokens)</span>
+                  <strong class="accent-green" id="groupACount">0</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-green" id="groupABar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="group-stat">
+                <div class="group-stat-head">
+                  <span>Trainer Group B (Even Tokens)</span>
+                  <strong class="accent-blue" id="groupBCount">0</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-blue" id="groupBBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card table-card">
+          <div class="table-card-header">
+            <h3>Completed Enrolments</h3>
+            <span class="mono-tag">CLICK ROW TO VIEW BILL</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Enrolment ID</th>
+                  <th>Token</th>
+                  <th>Trainer Group</th>
+                  <th>Member</th>
+                  <th>Type</th>
+                  <th>Plans</th>
+                  <th class="text-right">Final Total</th>
+                  <th class="text-right">Bill</th>
+                </tr>
+              </thead>
+              <tbody id="enrolmentsTableBody">
+                <tr>
+                  <td colspan="8" class="empty-table-cell">No successful enrolments recorded yet. Complete your first enrolment above.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-text">Fit<span class="accent-green">Life</span></span>
+        <p class="muted-text">Built from the FitLife Java Hackathon project • Java source files preserved under <code>src/</code></p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#plans">Plans</a>
+        <a href="#enrol">Enrol</a>
+        <a href="#bill">Bill</a>
+        <a href="#dashboard">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container no-print" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
